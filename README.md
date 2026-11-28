@@ -15,3 +15,26 @@ The offline image registry stores digest-verified encoded layer bytes and ordere
 platform manifests for controller nodes. Installation resolves the encoded layer
 references and independently checks their decoded diff IDs. No registry is contacted.
 Run `python -m draincourt images --db images.sqlite --fixture fixtures/image_bundle.json`.
+
+## Image export packages
+
+`python -m draincourt export --db source.sqlite --fixture fixtures/image_exports.json --out exports`
+builds self-contained packages from the local synthetic layers only. A package is a
+single JSON document (`format` `draincourt-image-export`, version 1) carrying every
+distinct encoded blob it charges for, the ordered manifests, and an identity map from
+the source manifest digest to the exported digest.
+
+- `preserve` keeps both original manifest digests verbatim and therefore ships both
+  distinct base encodings. When the budget cannot hold the full set the export returns
+  `export_deferred` with `required_bytes`/`missing_bytes` and writes no package.
+- `republish` may substitute an equivalent encoded object for a layer reference but
+  rewrites every affected ordered reference and the resulting manifest digest, and
+  records the source-to-exported identity (with per-position changed references).
+
+`python -m draincourt import --db target.sqlite --package exports/` validates the whole
+package first (encoded key, decoded diff ID, manifest identity, platform coverage,
+budget) and rejects it as a unit on any missing or mismatched piece, so an empty
+registry never ends up looking half-delivered. Imported bytes always come from the
+package; it never reads the source database. `nodeimage install` then accepts the
+exported manifests. Both registries replay from their own raw events.
+

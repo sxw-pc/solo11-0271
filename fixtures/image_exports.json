@@ -1,0 +1,44 @@
+[
+  {
+    "event_id": "export-preserve-deferred",
+    "command": "images",
+    "input": {
+      "event_id": "export-preserve-deferred",
+      "op": "export",
+      "contract": "preserve",
+      "budget": 137,
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    }
+  },
+  {
+    "event_id": "export-preserve-full",
+    "command": "images",
+    "input": {
+      "event_id": "export-preserve-full",
+      "op": "export",
+      "contract": "preserve",
+      "budget": 182,
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    }
+  },
+  {
+    "event_id": "export-republish",
+    "command": "images",
+    "input": {
+      "event_id": "export-republish",
+      "op": "export",
+      "contract": "republish",
+      "budget": 137,
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ]
+    }
+  }
+]
