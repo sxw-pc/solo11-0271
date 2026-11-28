@@ -1,18 +1,32 @@
 import argparse,json
 from pathlib import Path
 from .store import connect,run,replay,rows
+from .flows import CONTRACTS,attribute
 from . import MODULES
 
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('command',choices=[*MODULES,'demo','replay','report'])
+    p.add_argument('subcommand',nargs='?')
     p.add_argument('--db',default='demo.sqlite')
     p.add_argument('--fixture')
     p.add_argument('--op')
     p.add_argument('--input')
+    p.add_argument('--contract',choices=['all',*CONTRACTS],default='all')
+    p.add_argument('--start',type=int)
+    p.add_argument('--end',type=int)
     a=p.parse_args()
     if a.command=='replay':
         result=replay(a.db)
+    elif a.subcommand is not None:
+        if (a.command,a.subcommand)!=('flows','attribution'):
+            p.error('unsupported subcommand: %s %s'%(a.command,a.subcommand))
+        if a.fixture or a.input or a.op:
+            p.error('flows attribution reports recorded observations; --fixture/--input/--op do not apply')
+        db=connect(a.db)
+        result={c:attribute(db,c,start=a.start,end=a.end) for c in CONTRACTS}
+        if a.contract!='all':result=result[a.contract]
+        db.close()
     else:
         db=connect(a.db)
         if a.command=='report':result=rows(db,'SELECT * FROM events ORDER BY seq')

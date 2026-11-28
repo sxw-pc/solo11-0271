@@ -1,0 +1,230 @@
+{
+  "interface": {
+    "batches": [
+      {
+        "address": "192.0.2.3",
+        "basis": "sampled [18,20) lies within lease lease-old owned by team-a over [10,20)",
+        "bytes": 90,
+        "copy_of": null,
+        "counted_bytes": 90,
+        "disposition": "metering_original",
+        "id": "pre",
+        "interval": [
+          18,
+          20
+        ],
+        "merged_copies": [],
+        "node": "n1",
+        "pending_bytes": 0,
+        "phase": "pre-translation",
+        "possible_teams": [
+          "team-a"
+        ],
+        "status": "confirmed",
+        "team": "team-a",
+        "token": "nat-x"
+      },
+      {
+        "address": "192.0.2.3",
+        "basis": "sampled [19,22) is not contained in any single lease; it overlaps lease lease-old owned by team-a over [10,20); lease lease-new owned by team-b over [20,open); with only a byte total and no packet-level evidence the whole batch stays pending",
+        "bytes": 10,
+        "copy_of": null,
+        "counted_bytes": 0,
+        "disposition": "unattributable",
+        "id": "crossing",
+        "interval": [
+          19,
+          22
+        ],
+        "merged_copies": [],
+        "node": "n1",
+        "pending_bytes": 10,
+        "phase": "post-translation",
+        "possible_teams": [
+          "team-a",
+          "team-b"
+        ],
+        "status": "pending",
+        "team": null,
+        "token": null
+      },
+      {
+        "address": "192.0.2.3",
+        "basis": "sampled [20,22) lies within lease lease-new owned by team-b over [20,open)",
+        "bytes": 90,
+        "copy_of": null,
+        "counted_bytes": 90,
+        "disposition": "metering_original",
+        "id": "post",
+        "interval": [
+          20,
+          22
+        ],
+        "merged_copies": [],
+        "node": "n1",
+        "pending_bytes": 0,
+        "phase": "post-translation",
+        "possible_teams": [
+          "team-b"
+        ],
+        "status": "confirmed",
+        "team": "team-b",
+        "token": "nat-x"
+      },
+      {
+        "address": "192.0.2.3",
+        "basis": "sampled [21,22) lies within lease lease-new owned by team-b over [20,open)",
+        "bytes": 40,
+        "copy_of": null,
+        "counted_bytes": 40,
+        "disposition": "metering_original",
+        "id": "new",
+        "interval": [
+          21,
+          22
+        ],
+        "merged_copies": [],
+        "node": "n1",
+        "pending_bytes": 0,
+        "phase": "pre-translation",
+        "possible_teams": [
+          "team-b"
+        ],
+        "status": "confirmed",
+        "team": "team-b",
+        "token": "nat-y"
+      }
+    ],
+    "business_unit": "interface_observation_bytes",
+    "contract": "interface",
+    "contract_basis": "interface payload audit: every sampled observation point is real load borne by the interface; cross-interface merge is not authorized, so each view is counted under the lease active over its own sampled interval",
+    "range": {
+      "end": null,
+      "start": null
+    },
+    "summary": {
+      "confirmed_bytes": {
+        "team-a": 90,
+        "team-b": 130
+      },
+      "confirmed_total": 220,
+      "observed_bytes": 230,
+      "pending_bytes": 10,
+      "translation_copy_bytes": 0
+    }
+  },
+  "origin": {
+    "batches": [
+      {
+        "address": "192.0.2.3",
+        "basis": "sampled [18,20) lies within lease lease-old owned by team-a over [10,20); post-translation copy post is merged into this unit by the unique token nat-x match; translation-side arrival across address reuse cannot move the attribution",
+        "bytes": 90,
+        "copy_of": null,
+        "counted_bytes": 90,
+        "disposition": "metering_original",
+        "id": "pre",
+        "interval": [
+          18,
+          20
+        ],
+        "merged_copies": [
+          "post"
+        ],
+        "node": "n1",
+        "pending_bytes": 0,
+        "phase": "pre-translation",
+        "possible_teams": [
+          "team-a"
+        ],
+        "status": "confirmed",
+        "team": "team-a",
+        "token": "nat-x"
+      },
+      {
+        "address": "192.0.2.3",
+        "basis": "no translation token; cannot be correlated to a pre-translation origin; origin cannot be proven from the translation-side view, so the batch is neither merged nor attributed to the translation-side lease; sampled [19,22) is not contained in any single lease; it overlaps lease lease-old owned by team-a over [10,20); lease lease-new owned by team-b over [20,open); with only a byte total and no packet-level evidence the whole batch stays pending",
+        "bytes": 10,
+        "copy_of": null,
+        "counted_bytes": 0,
+        "disposition": "unattributable",
+        "id": "crossing",
+        "interval": [
+          19,
+          22
+        ],
+        "merged_copies": [],
+        "node": "n1",
+        "pending_bytes": 10,
+        "phase": "post-translation",
+        "possible_teams": [
+          "team-a",
+          "team-b"
+        ],
+        "status": "pending",
+        "team": null,
+        "token": null
+      },
+      {
+        "address": "192.0.2.3",
+        "basis": "same real batch as pre-translation original pre: unique token nat-x match on node n1 with equal 90 bytes; kept as separately listed copy evidence and counted 0 so the business unit is settled exactly once",
+        "bytes": 90,
+        "copy_of": "pre",
+        "counted_bytes": 0,
+        "disposition": "translation_copy",
+        "id": "post",
+        "interval": [
+          20,
+          22
+        ],
+        "merged_copies": [],
+        "node": "n1",
+        "pending_bytes": 0,
+        "phase": "post-translation",
+        "possible_teams": [],
+        "status": "merged_copy",
+        "team": null,
+        "token": "nat-x"
+      },
+      {
+        "address": "192.0.2.3",
+        "basis": "sampled [21,22) lies within lease lease-new owned by team-b over [20,open); no post-translation observation carries token nat-y on node n1; bytes stay counted at the origin lease",
+        "bytes": 40,
+        "copy_of": null,
+        "counted_bytes": 40,
+        "disposition": "metering_original",
+        "id": "new",
+        "interval": [
+          21,
+          22
+        ],
+        "merged_copies": [],
+        "node": "n1",
+        "pending_bytes": 0,
+        "phase": "pre-translation",
+        "possible_teams": [
+          "team-b"
+        ],
+        "status": "confirmed",
+        "team": "team-b",
+        "token": "nat-y"
+      }
+    ],
+    "business_unit": "origin_business_bytes",
+    "contract": "origin",
+    "contract_basis": "customer origin settlement: proven translation correlations merge a pre/post pair into one business unit attributed by the pre-translation origin lease; translation-side arrival across address reuse cannot move that attribution",
+    "range": {
+      "end": null,
+      "start": null
+    },
+    "summary": {
+      "confirmed_bytes": {
+        "team-a": 90,
+        "team-b": 40
+      },
+      "confirmed_total": 130,
+      "observed_bytes": 230,
+      "pending_bytes": 10,
+      "translation_copy_bytes": 90
+    }
+  }
+}
