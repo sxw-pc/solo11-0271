@@ -13,4 +13,28 @@
 
 The offline retry controller reserves capacity in fixed token epochs and records
 independent attempt results, including observations that arrive in a later epoch.
-Run `python -m draincourt retryattempt --db retries.sqlite --fixture fixtures/retry_epochs.json`.
+Business callers choose the budget contract per service with a `policy` event:
+
+- `carryover` (contract A) makes authorization cover the worst-case cost of every
+  unsettled attempt from an older window. Each such attempt holds its original
+  reservation against the current window; an exact result releases only that
+  attempt's hold, and its actual spend stays charged to its source window.
+- `isolated` (contract B, also the default for legacy databases) lets each window
+  use its own capacity. Attempts and results from older windows neither refund,
+  surcharge, nor queue anything in the current window.
+
+Run the original trace, then the same synthetic attempts under each contract in
+its own database.  `--contract` stamps the fixture's `epoch` events, so the
+demo below needs no real network request:
+
+```
+python3 -m draincourt retryattempt --db retries.sqlite --fixture fixtures/retry_epochs.json
+python3 -m draincourt retryattempt --db retries-a.sqlite --fixture fixtures/retry_epochs.json --contract carryover
+python3 -m draincourt retryattempt --db retries-b.sqlite --fixture fixtures/retry_epochs.json --contract isolated
+python3 -m draincourt replay --db retries.sqlite
+```
+
+`fixtures/retry_budget_contracts.json` holds the same acceptance trace for both
+contracts side by side; select it with `--scenario carryover` or
+`--scenario isolated`.
+

@@ -1,0 +1,250 @@
+{
+  "scenarios": [
+    {
+      "name": "carryover",
+      "contract": "carryover",
+      "service": "checkout",
+      "description": "Contract A: worst-case cost of unsettled old attempts constrains the current window.",
+      "commands": [
+        {
+          "event_id": "a-policy",
+          "command": "retrybudget",
+          "input": {
+            "id": "a-policy",
+            "event_id": "a-policy",
+            "op": "policy",
+            "service": "checkout",
+            "contract": "carryover"
+          }
+        },
+        {
+          "event_id": "a-w1",
+          "command": "retrybudget",
+          "input": {
+            "id": "w1",
+            "event_id": "a-w1",
+            "op": "epoch",
+            "service": "checkout",
+            "start": 0,
+            "stop": 10,
+            "capacity": 5
+          }
+        },
+        {
+          "event_id": "a-w2",
+          "command": "retrybudget",
+          "input": {
+            "id": "w2",
+            "event_id": "a-w2",
+            "op": "epoch",
+            "service": "checkout",
+            "start": 10,
+            "stop": 20,
+            "capacity": 5
+          }
+        },
+        {
+          "event_id": "a-uncertain",
+          "command": "retryattempt",
+          "input": {
+            "id": "uncertain",
+            "event_id": "a-uncertain",
+            "op": "dispatch",
+            "service": "checkout",
+            "parent": "original-a",
+            "at": 8,
+            "units": 4
+          }
+        },
+        {
+          "event_id": "a-other",
+          "command": "retryattempt",
+          "input": {
+            "id": "other",
+            "event_id": "a-other",
+            "op": "dispatch",
+            "service": "checkout",
+            "parent": "original-b",
+            "at": 9,
+            "units": 1
+          }
+        },
+        {
+          "event_id": "a-other-result",
+          "command": "retryattempt",
+          "input": {
+            "id": "other-result",
+            "event_id": "a-other-result",
+            "op": "result",
+            "service": "checkout",
+            "attempt": "other",
+            "at": 9,
+            "spent": 1
+          }
+        },
+        {
+          "event_id": "a-next",
+          "command": "retryattempt",
+          "input": {
+            "id": "next",
+            "event_id": "a-next",
+            "op": "dispatch",
+            "service": "checkout",
+            "parent": "original-c",
+            "at": 10,
+            "units": 3
+          }
+        },
+        {
+          "event_id": "a-late-result",
+          "command": "retryattempt",
+          "input": {
+            "id": "late-result",
+            "event_id": "a-late-result",
+            "op": "result",
+            "service": "checkout",
+            "attempt": "uncertain",
+            "at": 12,
+            "spent": 1
+          }
+        },
+        {
+          "event_id": "a-next-retry",
+          "command": "retryattempt",
+          "input": {
+            "id": "next-retry",
+            "event_id": "a-next-retry",
+            "op": "dispatch",
+            "service": "checkout",
+            "parent": "original-c",
+            "at": 12,
+            "units": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "isolated",
+      "contract": "isolated",
+      "service": "checkout",
+      "description": "Contract B: attempts belong only to their dispatch window; no cross-window holds or refunds.",
+      "commands": [
+        {
+          "event_id": "b-policy",
+          "command": "retrybudget",
+          "input": {
+            "id": "b-policy",
+            "event_id": "b-policy",
+            "op": "policy",
+            "service": "checkout",
+            "contract": "isolated"
+          }
+        },
+        {
+          "event_id": "b-w1",
+          "command": "retrybudget",
+          "input": {
+            "id": "w1",
+            "event_id": "b-w1",
+            "op": "epoch",
+            "service": "checkout",
+            "start": 0,
+            "stop": 10,
+            "capacity": 5
+          }
+        },
+        {
+          "event_id": "b-w2",
+          "command": "retrybudget",
+          "input": {
+            "id": "w2",
+            "event_id": "b-w2",
+            "op": "epoch",
+            "service": "checkout",
+            "start": 10,
+            "stop": 20,
+            "capacity": 5
+          }
+        },
+        {
+          "event_id": "b-uncertain",
+          "command": "retryattempt",
+          "input": {
+            "id": "uncertain",
+            "event_id": "b-uncertain",
+            "op": "dispatch",
+            "service": "checkout",
+            "parent": "original-a",
+            "at": 8,
+            "units": 4
+          }
+        },
+        {
+          "event_id": "b-other",
+          "command": "retryattempt",
+          "input": {
+            "id": "other",
+            "event_id": "b-other",
+            "op": "dispatch",
+            "service": "checkout",
+            "parent": "original-b",
+            "at": 9,
+            "units": 1
+          }
+        },
+        {
+          "event_id": "b-other-result",
+          "command": "retryattempt",
+          "input": {
+            "id": "other-result",
+            "event_id": "b-other-result",
+            "op": "result",
+            "service": "checkout",
+            "attempt": "other",
+            "at": 9,
+            "spent": 1
+          }
+        },
+        {
+          "event_id": "b-next",
+          "command": "retryattempt",
+          "input": {
+            "id": "next",
+            "event_id": "b-next",
+            "op": "dispatch",
+            "service": "checkout",
+            "parent": "original-c",
+            "at": 10,
+            "units": 3
+          }
+        },
+        {
+          "event_id": "b-late-result",
+          "command": "retryattempt",
+          "input": {
+            "id": "late-result",
+            "event_id": "b-late-result",
+            "op": "result",
+            "service": "checkout",
+            "attempt": "uncertain",
+            "at": 12,
+            "spent": 1
+          }
+        },
+        {
+          "event_id": "b-retry-next",
+          "command": "retryattempt",
+          "input": {
+            "id": "retry-next",
+            "event_id": "b-retry-next",
+            "op": "dispatch",
+            "service": "checkout",
+            "parent": "original-c",
+            "at": 12,
+            "units": 3
+          }
+        }
+      ]
+    }
+  ]
+}
